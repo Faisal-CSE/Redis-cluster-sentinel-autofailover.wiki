@@ -11,9 +11,10 @@ Redis Cluster provides a way to run a Redis installation where data is automatic
 docker pull redis
 ```
 
-#Create a common network 
+#Create a common network and check list
 ```
-docker network create redis
+docker network create redis-network
+docker network ls
 ```
 `Folder Structure`
 - clustering
@@ -171,29 +172,21 @@ info replication
 ```
 
 # Some screen shot added for better understanding
-```
 Image 1: 
 ![redis cluster run](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/redis-cluster.png)
-```
-```
+
 Image 2:
 ![master node](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/redis-master-node.png)
-```
 
-```
 Image 3:
 ![redis-slave-node](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/radis-slave-node.png)
-```
 
-```
 Image 4:
 ![sentinel-server log](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/sentinel-auto-failover.png)
-```
 
-```
 Image 5:
 ![readonly-slave](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/slave-read-only.png)
-```
 
-# Conclusion 
+
+### Conclusion 
 Redis Sentinel is a must-have tool if you want a highly available Redis replication setup. It simplifies and automates the replication failover and switchover for Redis and it is fairly easy to set up.
