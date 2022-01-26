@@ -18,7 +18,10 @@ Redis provides a different range of `persistence` options:
 No persistence: If you wish, you can disable persistence completely, if you want your data to just exist as long as the server is running.
   - RDB + AOF: It is possible to combine both AOF and RDB in the same instance. Notice that, in this case, when Redis restarts the AOF file will be used to reconstruct the original dataset since it is guaranteed to be the most complete.
 
+### Image 1
+![redis-cluster-sentinel](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/redis-cluster-sentinel.png)
 
+### Image 2
 ![MicrosoftTeams-image__2_](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/MicrosoftTeams-image__2_.png)
 
 # Server site setup
