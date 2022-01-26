@@ -1,6 +1,26 @@
 # What is `redis-cluster`
 Redis Cluster provides a way to run a Redis installation where data is automatically sharded across multiple Redis nodes. Redis Cluster also provides some degree of availability during partitions, that is in practical terms the ability to continue the operations when some nodes fail or are not able to communicate.
 
+Redis Sentinel provides high availability for Redis. In practical terms this means that using Sentinel you can create a Redis deployment that resists without human intervention certain kinds of failures.
+
+Redis Sentinel also provides other collateral tasks such as monitoring, notifications and acts as a configuration provider for clients.
+
+This is the full list of Sentinel capabilities at a macroscopic level (i.e. the big picture):
+
+Monitoring. Sentinel constantly checks if your master and replica instances are working as expected.
+Notification. Sentinel can notify the system administrator, or other computer programs, via an API, that something is wrong with one of the monitored Redis instances.
+Automatic failover. If a master is not working as expected, Sentinel can start a failover process where a replica is promoted to master, the other additional replicas are reconfigured to use the new master, and the applications using the Redis server are informed about the new address to use when connecting.
+Configuration provider. Sentinel acts as a source of authority for clients service discovery: clients connect to Sentinels in order to ask for the address of the current Redis master responsible for a given service. If a failover occurs, Sentinels will report the new address.
+
+### Redis Persistence
+Redis provides a different range of `persistence` options:
+
+  - RDB (Redis Database): The RDB persistence performs point-in-time snapshots of your dataset at specified intervals.
+  - AOF (Append Only File): The AOF persistence logs every write operation received by the server, that will be played again at server startup, reconstructing the original dataset. Commands are logged using the same format as the Redis protocol itself, in an append-only fashion. Redis is able to rewrite the log in the background when it gets too big.
+No persistence: If you wish, you can disable persistence completely, if you want your data to just exist as long as the server is running.
+  - RDB + AOF: It is possible to combine both AOF and RDB in the same instance. Notice that, in this case, when Redis restarts the AOF file will be used to reconstruct the original dataset since it is guaranteed to be the most complete.
+
+
 ![MicrosoftTeams-image__2_](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/MicrosoftTeams-image__2_.png)
 
 # Server site setup
@@ -160,6 +180,53 @@ docker exec -it sentinel-0 sh
 redis-cli -p 5000
 info
 sentinel master mymaster
+```
+
+### Asking Sentinel about the state of a master
+The most obvious thing to do with Sentinel to get started, is check if the master it is monitoring is doing well:
+```
+$ redis-cli -p 5000
+127.0.0.1:5000> sentinel master mymaster
+ 1) "name"
+ 2) "mymaster"
+ 3) "ip"
+ 4) "127.0.0.1"
+ 5) "port"
+ 6) "6379"
+ 7) "runid"
+ 8) "953ae6a589449c13ddefaee3538d356d287f509b"
+ 9) "flags"
+10) "master"
+11) "link-pending-commands"
+12) "0"
+13) "link-refcount"
+14) "1"
+15) "last-ping-sent"
+16) "0"
+17) "last-ok-ping-reply"
+18) "735"
+19) "last-ping-reply"
+20) "735"
+21) "down-after-milliseconds"
+22) "5000"
+23) "info-refresh"
+24) "126"
+25) "role-reported"
+26) "master"
+27) "role-reported-time"
+28) "532439"
+29) "config-epoch"
+30) "1"
+31) "num-slaves"
+32) "1"
+33) "num-other-sentinels"
+34) "2"
+35) "quorum"
+36) "2"
+37) "failover-timeout"
+38) "60000"
+39) "parallel-syncs"
+40) "1"
 ```
 
 # Check `master` node
