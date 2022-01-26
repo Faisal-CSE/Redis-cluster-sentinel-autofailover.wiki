@@ -22,7 +22,7 @@ No persistence: If you wish, you can disable persistence completely, if you want
 ![redis-cluster-sentinel](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/redis-cluster-sentinel.png)
 
 ### Image 2
-![MicrosoftTeams-image__2_](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/MicrosoftTeams-image__2_.png)
+![redis-cluster-sentinel](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/redis-cluster-sentinel1.png)
 
 # Server site setup
 [Resource Link: 1](https://github.com/marcel-dempers/docker-development-youtube-series/tree/master/storage/redis/clustering) | 
