@@ -22,8 +22,10 @@ No persistence: If you wish, you can disable persistence completely, if you want
 ![MicrosoftTeams-image__2_](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/MicrosoftTeams-image__2_.png)
 
 # Server site setup
-[Resource Link:1](https://github.com/marcel-dempers/docker-development-youtube-series/tree/master/storage/redis/clustering)
-[Resource Link:2](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover)
+[Resource Link: 1](https://github.com/marcel-dempers/docker-development-youtube-series/tree/master/storage/redis/clustering)
+[Resource Link: 2](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover)
+[Youtube Resource: 3](https://www.youtube.com/watch?v=GEg7s3i6Jak)
+
 ### pull `image` from docker hub as we configuring redis with docker
 ```
 docker pull redis
@@ -110,7 +112,7 @@ requirepass pass#ewr$554
 
 ### Run redis server containers
 ```
-cd .\clustering\
+`cd .\clustering\ (go to the folder directory first using cd command then execute the docker run command bellow)`
 
 #redis-0
 docker run -d -p 7800:7800  --name redis-0 --net redis-network -v ${PWD}/redis-0:/etc/redis/ redis:6.0-alpine redis-server /etc/redis/redis.conf
@@ -158,7 +160,7 @@ sentinel auth-pass mymaster `pass#ewr$554`
 
 ### Starting Redis in sentinel mode
 ```
-cd ./clustering
+`cd .\clustering\ (go to the folder directory first using cd command then execute the docker run command bellow)`
 
 docker run -d -p {`exposed-port example: -> 9126`}:{`container-port example: -> 5000`}  --name sentinel-0 --net redis-network -v ${PWD}/sentinel-0:/etc/redis/ redis:6.0-alpine  redis-sentinel /etc/redis/sentinel.conf
 
