@@ -111,7 +111,7 @@ requirepass pass#ewr$554
 ```
 
 ### Run redis server containers
-`cd .\clustering\ (go to the folder directory first using cd command then execute the docker run command bellow)`
+cd `.\clustering\ (go to the folder directory first using cd command then execute the docker run command bellow)`
 ```
 #redis-0
 docker run -d -p 7800:7800  --name redis-0 --net redis-network -v ${PWD}/redis-0:/etc/redis/ redis:6.0-alpine redis-server /etc/redis/redis.conf
@@ -158,7 +158,7 @@ sentinel auth-pass mymaster `pass#ewr$554`
 ```
 
 ### Starting Redis in sentinel mode
-`cd .\clustering\ (go to the folder directory first using cd command then execute the docker run command bellow)`
+cd `.\clustering\ (go to the folder directory first using cd command then execute the docker run command bellow)`
 ```
 docker run -d -p {`exposed-port example: -> 9126`}:{`container-port example: -> 5000`}  --name sentinel-0 --net redis-network -v ${PWD}/sentinel-0:/etc/redis/ redis:6.0-alpine  redis-sentinel /etc/redis/sentinel.conf
 
