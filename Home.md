@@ -183,9 +183,8 @@ info
 sentinel master mymaster
 
 # clean up 
-
-docker rm -f redis-0 redis-1 redis-2
-docker rm -f sentinel-0 sentinel-1 sentinel-2
+docker rm -f redis-0 redis-1 redis-2 redis-3
+docker rm -f sentinel-0 sentinel-1 sentinel-2 sentinel-3
 ```
 
 ### Asking Sentinel about the state of a master
