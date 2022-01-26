@@ -196,6 +196,4 @@ Image 5:
 ```
 
 # Conclusion 
-```
 Redis Sentinel is a must-have tool if you want a highly available Redis replication setup. It simplifies and automates the replication failover and switchover for Redis and it is fairly easy to set up.
-```
