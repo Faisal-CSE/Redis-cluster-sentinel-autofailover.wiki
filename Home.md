@@ -11,7 +11,7 @@ Redis Cluster provides a way to run a Redis installation where data is automatic
 docker pull redis
 ```
 
-### Create a common network 
+#Create a common network 
 ```
 docker network create redis
 ```
