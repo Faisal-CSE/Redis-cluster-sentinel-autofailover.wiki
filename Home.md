@@ -254,6 +254,8 @@ Image 4:
 Image 5:
 ![readonly-slave](https://github.com/Faisal-CSE/Redis-cluster-sentinel-autofailover/blob/master/slave-read-only.png)
 
+### Golang redis cluster client 
+[Golang Cluster Client (Implementation Resource)](https://redis.uptrace.dev/guide/sentinel.html#redis-server-client)
 
 ### Conclusion 
 Redis Sentinel is a must-have tool if you want a highly available Redis replication setup. It simplifies and automates the replication failover and switchover for Redis and it is fairly easy to set up.
