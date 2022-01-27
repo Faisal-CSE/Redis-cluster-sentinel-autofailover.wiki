@@ -137,7 +137,7 @@ docker run -d -p 7803:7800  --name redis-3 --net redis-network -v ${PWD}/redis-3
 #********BASIC CONFIG************************************
 port 5000
 sentinel monitor mymaster redis-0 7800 3
-# 3 means number of created slaves
+# 3 means quorum of 3
 # Tells Sentinel to monitor this master, and to consider it in O_DOWN
 # (Objectively Down) state only if at least <quorum> sentinels agree.
 
